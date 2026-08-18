@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>حل مسئله | ریاضی سوم دبستان</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  :root{
+    --pink:#FF6F91;
+    --pink-light:#FFD9E4;
+    --purple:#9B7EDE;
+    --purple-light:#E7DEFF;
+    --yellow:#FFC93C;
+    --yellow-light:#FFF1C4;
+    --mint:#2FBE8C;
+    --mint-light:#CFF7E6;
+    --sky:#37B6E8;
+    --sky-light:#D6F3FF;
+    --ink:#5B3A66;
+    --ink-dim:#9483AC;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;width:100%;height:100%;
+    overflow:hidden;
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+  }
+  body{
+    display:flex;align-items:center;justify-content:center;
+    position:fixed;inset:0;
+    background:
+      radial-gradient(circle at 15% 15%, #FFE8F1 0%, transparent 45%),
+      radial-gradient(circle at 85% 20%, #E9E1FF 0%, transparent 45%),
+      radial-gradient(circle at 20% 85%, #D9F6FF 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, #FFF3D6 0%, transparent 45%),
+      linear-gradient(160deg, #FFF3F7 0%, #F3EEFF 55%, #EAF9FF 100%);
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:radial-gradient(rgba(155,110,180,.18) 2px, transparent 2px);
+    background-size:34px 34px;
+    pointer-events:none;
+  }
+  #stage{
+    width:100vw;height:100vh;
+    container-type:inline-size;
+    container-name:stage;
+    position:relative;
+  }
+  .slide{
+    position:absolute;inset:0;
+    display:none;
+    flex-direction:column;
+    padding:3.6cqw 5cqw 7.5cqw 5cqw;
+    color:var(--ink);
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  .slide.active{display:flex;opacity:1;}
+
+  .eyebrow{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:1.41cqw;color:var(--ink-dim);margin-bottom:.5cqw;font-weight:700;
+  }
+  .eyebrow .tag{
+    background:var(--white);
+    border:.16cqw solid var(--purple-light);
+    padding:.35cqw 1.3cqw;border-radius:999px;font-weight:800;font-size:1.17cqw;
+    color:var(--purple);box-shadow:0 .3cqw 0 rgba(155,110,180,.12);
+  }
+  h1.title{
+    font-size:3.6cqw;font-weight:900;margin:.5cqw 0 .35cqw 0;color:var(--ink);
+  }
+  h1.title .accent{
+    color:var(--pink);
+    text-decoration:underline wavy var(--yellow);
+    text-decoration-thickness:.25cqw;
+    text-underline-offset:.5cqw;
+  }
+  .subtitle{font-size:1.5cqw;color:var(--ink-dim);font-weight:600;margin-bottom:.6cqw;}
+
+  .ltr-num{unicode-bidi:isolate;direction:ltr;display:inline-flex;gap:.3cqw;font-weight:800;}
+
+  /* ================= COVER ================= */
+  #slide-0{align-items:center;justify-content:center;text-align:center;padding:0;}
+  .cover-wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .cover-hi5{font-size:2.6cqw;margin-bottom:.6cqw;}
+  .cover-badge{
+    font-size:1.5cqw;background:var(--white);border:.2cqw solid var(--pink-light);
+    padding:.6cqw 2.1cqw;border-radius:999px;margin-bottom:1.6cqw;color:var(--pink);font-weight:800;
+    box-shadow:0 .35cqw 0 rgba(255,111,145,.18);
+  }
+  .cover-title{
+    font-size:7.6cqw;font-weight:900;line-height:1.15;
+    background:linear-gradient(95deg, var(--pink) 0%, var(--purple) 45%, var(--sky) 85%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cover-sub{font-size:1.9cqw;color:var(--ink-dim);margin-top:1.5cqw;font-weight:700;max-width:66cqw;}
+  .cover-icons{display:flex;gap:2.6cqw;margin-top:3.2cqw;font-size:4.2cqw;}
+  .cover-icons span{filter:drop-shadow(0 .4cqw .5cqw rgba(155,110,180,.25));}
+  .cover-chip{
+    position:absolute;font-weight:800;font-size:1.3cqw;padding:.65cqw 1.5cqw;border-radius:1.3cqw;
+    color:var(--white);box-shadow:0 .35cqw 0 rgba(0,0,0,.08),0 .5cqw 1cqw rgba(155,110,180,.2);
+  }
+  .chip-1{top:5.5cqw;right:7cqw;background:var(--pink);transform:rotate(-7deg);}
+  .chip-2{top:9.4cqw;left:8.6cqw;background:var(--sky);transform:rotate(6deg);}
+  .chip-3{bottom:11.7cqw;left:7cqw;background:var(--mint);transform:rotate(-5deg);}
+  .chip-4{bottom:8.6cqw;right:9.4cqw;background:var(--yellow);color:var(--ink);transform:rotate(7deg);}
+
+  /* ================= GENERIC CARD ================= */
+  .card{
+    background:var(--white);
+    border:.2cqw solid var(--purple-light);
+    border-radius:1.8cqw;padding:1.72cqw 1.88cqw;
+    position:relative;
+    box-shadow:0 .45cqw 0 rgba(155,110,180,.12), 0 .8cqw 1.4cqw rgba(155,110,180,.15);
+  }
+  .num-badge{
+    width:4.1cqw;height:4.1cqw;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2cqw;font-weight:900;color:var(--white);
+    flex-shrink:0;border:.28cqw solid var(--white);
+    box-shadow:0 .3cqw .6cqw rgba(0,0,0,.15);
+  }
+
+  /* ================= SLIDE: 4 steps ================= */
+  .steps-grid{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+    gap:1.56cqw;flex:1;margin-top:1.4cqw;
+  }
+  .step-card{display:flex;gap:1.25cqw;align-items:flex-start;}
+  .step-card h3{margin:0 0 .47cqw 0;font-size:1.85cqw;font-weight:800;color:var(--ink);}
+  .step-card p{margin:0;font-size:1.22cqw;color:var(--ink-dim);line-height:1.6;font-weight:600;}
+  .step-card .ex-line{
+    margin-top:.55cqw;padding:.5cqw .8cqw;background:var(--yellow-light);
+    border-radius:.8cqw;color:var(--ink);font-weight:700;font-size:1.12cqw;
+  }
+
+  /* ================= SLIDE: draw a picture ================= */
+  .two-col{display:flex;gap:2.19cqw;flex:1;margin-top:1.1cqw;}
+  .col{flex:1;display:flex;flex-direction:column;gap:1.25cqw;}
+  .rule-box{
+    background:var(--yellow-light);border:.2cqw dashed var(--yellow);
+    border-radius:1.3cqw;padding:1.25cqw 1.56cqw;font-size:1.5cqw;font-weight:800;color:var(--ink);
+  }
+  .example-box{
+    background:var(--white);border:.2cqw solid var(--purple-light);
+    border-radius:1.3cqw;padding:1.25cqw 1.56cqw;font-size:1.35cqw;line-height:1.8;color:var(--ink-dim);font-weight:600;
+    box-shadow:0 .35cqw 0 rgba(155,110,180,.1);
+  }
+  .array-wrap{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:var(--sky-light);border:.2cqw solid var(--sky);border-radius:1.8cqw;
+    padding:1.56cqw;
+  }
+  .array-grid{display:grid;grid-template-columns:repeat(4,3.28cqw);grid-template-rows:repeat(3,3.28cqw);gap:.94cqw;margin-bottom:1.4cqw;}
+  .array-dot{width:3.28cqw;height:3.28cqw;border-radius:.9cqw;background:var(--pink);box-shadow:0 .3cqw 0 rgba(0,0,0,.12);}
+  .array-eq{font-size:2.4cqw;font-weight:900;color:var(--purple);}
+  .array-caption{font-size:1.25cqw;color:var(--ink-dim);margin-top:.78cqw;font-weight:700;}
+
+  /* ================= SLIDE: table strategy ================= */
+  .row4{display:flex;gap:2.34cqw;flex:1;margin-top:.94cqw;align-items:stretch;}
+  .building-box{
+    width:23.44cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+    background:var(--purple-light);border:.2cqw solid var(--purple);border-radius:1.8cqw;padding:1.25cqw;
+  }
+  .building{display:flex;flex-direction:column-reverse;gap:.39cqw;width:11.72cqw;}
+  .floor{display:flex;gap:.39cqw;justify-content:center;}
+  .floor .unit{width:2.34cqw;height:1.72cqw;background:var(--sky);border-radius:.4cqw;}
+  .floor.hl .unit{background:var(--pink);}
+  .building-caption{font-size:1.15cqw;color:var(--ink);margin-top:.94cqw;text-align:center;line-height:1.6;font-weight:700;}
+  .table-wrap{flex:1;display:flex;flex-direction:column;gap:1.1cqw;}
+  table.data{width:100%;border-collapse:separate;border-spacing:0 .63cqw;font-size:1.5cqw;}
+  table.data th{
+    background:var(--sky);color:var(--white);font-weight:800;padding:.78cqw 1.1cqw;font-size:1.35cqw;
+  }
+  table.data td{
+    background:var(--white);border:.16cqw solid var(--purple-light);padding:.94cqw 1.1cqw;font-weight:800;text-align:center;color:var(--ink);
+  }
+  table.data th:first-child, table.data td:first-child{border-radius:.94cqw 0 0 .94cqw;}
+  table.data th:last-child, table.data td:last-child{border-radius:0 .94cqw .94cqw 0;}
+  .gold-note{
+    background:var(--pink-light);border:.2cqw dashed var(--pink);border-radius:1.3cqw;
+    padding:1.1cqw 1.4cqw;font-size:1.3cqw;line-height:1.8;color:var(--ink);font-weight:600;
+  }
+  .gold-note b{color:var(--pink);}
+
+  /* ================= SLIDE: guess and check ================= */
+  .guess-flow{display:flex;align-items:center;justify-content:center;gap:1.4cqw;flex:1;margin-top:.78cqw;flex-wrap:wrap;}
+  .guess-box{
+    background:var(--white);border:.2cqw solid var(--purple-light);
+    border-radius:1.5cqw;padding:1.72cqw 2.03cqw;text-align:center;min-width:13.28cqw;
+    box-shadow:0 .4cqw 0 rgba(155,110,180,.12);
+  }
+  .guess-box .lbl{font-size:1.2cqw;color:var(--ink-dim);margin-bottom:.63cqw;font-weight:700;}
+  .guess-box .val{font-size:2.05cqw;font-weight:900;color:var(--purple);}
+  .guess-arrow{font-size:2.66cqw;color:var(--yellow);}
+  .guess-box.ok{border-color:var(--mint);background:var(--mint-light);}
+  .guess-box.ok .val{color:var(--mint);}
+
+  /* ================= SLIDE: sample questions ================= */
+  .q-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.56cqw;flex:1;margin-top:1.1cqw;}
+  .q-card{display:flex;gap:1.25cqw;align-items:flex-start;}
+  .q-card p{margin:0;font-size:1.4cqw;line-height:1.8;font-weight:700;color:var(--ink);}
+
+  /* ================= NAV ================= */
+  #navbar{
+    position:absolute;left:0;right:0;bottom:1.72cqw;
+    display:flex;align-items:center;justify-content:center;gap:1.72cqw;z-index:30;
+  }
+  .nav-btn{
+    display:flex;align-items:center;gap:.63cqw;
+    background:var(--white);border:.2cqw solid var(--purple-light);
+    color:var(--purple);font-family:inherit;font-size:1.3cqw;font-weight:800;
+    padding:.7cqw 1.56cqw;border-radius:999px;cursor:pointer;transition:.2s;
+    box-shadow:0 .35cqw 0 rgba(155,110,180,.15);
+  }
+  .nav-btn:hover{background:var(--purple-light);}
+  .nav-btn:focus-visible{outline:.23cqw solid var(--pink);outline-offset:2px;}
+  .nav-btn:disabled{opacity:.35;cursor:default;}
+  .dots{display:flex;gap:.78cqw;}
+  .dot{
+    width:1cqw;height:1cqw;border-radius:50%;background:var(--purple-light);
+    border:none;cursor:pointer;padding:0;transition:.2s;
+  }
+  .dot.active{background:var(--pink);transform:scale(1.3);}
+  .dot:focus-visible{outline:.23cqw solid var(--pink);outline-offset:3px;}
+  .counter{
+    position:absolute;top:1.88cqw;left:5cqw;font-size:1.2cqw;color:var(--purple);
+    background:var(--white);border:.16cqw solid var(--purple-light);border-radius:999px;padding:.4cqw 1.3cqw;font-weight:800;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div class="counter"><bdi dir="ltr" class="ltr-num"><span id="cur">۱</span> / ۶</bdi></div>
+
+    <!-- SLIDE 0 : COVER -->
+    <section class="slide active" id="slide-0">
+      <div class="cover-wrap">
+        <div class="cover-chip chip-1">🌸 راهبردها</div>
+        <div class="cover-chip chip-2">⭐ گام‌به‌گام</div>
+        <div class="cover-chip chip-3">🎀 نمونه سؤال</div>
+        <div class="cover-chip chip-4">🏠 مثال واقعی</div>
+        <div class="cover-hi5">🌈✨🦄✨🌈</div>
+        <div class="cover-badge">سلام دوست من! ریاضی — پایه‌ی سوم دبستان</div>
+        <div class="cover-title">حل مسئله</div>
+        <div class="cover-sub">بیا با هم یاد بگیریم مسئله‌های ریاضی را با فکر، نقشه و روش درست حل کنیم 💗</div>
+        <div class="cover-icons">
+          <span>🌈</span><span>🦋</span><span>⭐</span><span>🎀</span><span>🌸</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1 : 4 STEPS -->
+    <section class="slide" id="slide-1">
+      <div class="eyebrow"><span class="tag">🌟 حل مسئله</span><span>ریاضی سوم دبستان</span></div>
+      <h1 class="title"><span class="accent">۴</span> گام حل هر مسئله</h1>
+      <div class="subtitle">هر مسئله‌ی ریاضی را می‌توان با این چهار گام حل کرد</div>
+      <div class="steps-grid">
+        <div class="card step-card">
+          <div class="num-badge" style="background:var(--pink)">۱</div>
+          <div><h3>بخوان و بفهم 📖</h3><p>مسئله را با دقت بخوان. ببین چه چیزی داده شده و چه چیزی می‌خواهد.</p>
+          <p class="ex-line">مثال: «قفسه‌ای ۵ طبقه دارد، هر طبقه ۶ کتاب.» داده‌ها: ۵ و ۶ — خواسته: تعداد کل کتاب‌ها 📚</p></div>
+        </div>
+        <div class="card step-card">
+          <div class="num-badge" style="background:var(--sky)">۲</div>
+          <div><h3>نقشه بکش 🗺️</h3><p>یک راهبرد انتخاب کن: رسم شکل، جدول‌کردن، الگویابی یا حدس و آزمایش.</p>
+          <p class="ex-line">مثال: چون «طبقه‌های مساوی» داریم، راهبرد رسم شکل را انتخاب می‌کنیم 🎨</p></div>
+        </div>
+        <div class="card step-card">
+          <div class="num-badge" style="background:var(--yellow)">۳</div>
+          <div><h3>حل کن ✏️</h3><p>راه‌حل را قدم‌به‌قدم و با دقت انجام بده تا به جواب برسی.</p>
+          <p class="ex-line">مثال: <bdi dir="ltr" class="ltr-num">۵ × ۶ = ۳۰</bdi> کتاب</p></div>
+        </div>
+        <div class="card step-card">
+          <div class="num-badge" style="background:var(--mint)">۴</div>
+          <div><h3>نگاه کن و بررسی کن 🔍</h3><p>جواب را دوباره بخوان؛ آیا با متن مسئله جور در می‌آید؟</p>
+          <p class="ex-line">مثال: ۳۰ کتاب برای یک قفسه منطقی است؟ بله! ✓</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 : STRATEGY 1 - DRAW A PICTURE -->
+    <section class="slide" id="slide-2">
+      <div class="eyebrow"><span class="tag">🎨 راهبرد ۱</span><span>ریاضی سوم دبستان</span></div>
+      <h1 class="title">رسم <span class="accent">شکل</span></h1>
+      <div class="subtitle">وقتی مسئله درباره‌ی گروه، ردیف و ستون است، شکل بکش تا شمردن راحت شود</div>
+      <div class="two-col">
+        <div class="col">
+          <div class="example-box">🖍️ وقتی مسئله از «گروه‌های مساوی» یا «ردیف و ستون» صحبت می‌کند، کشیدن یک شکل ساده (مربع، دایره، جدول نقطه‌ای) کمک می‌کند مسئله را بهتر ببینیم و راحت‌تر بشماریم.</div>
+          <div class="rule-box">قانون: تعداد کل &nbsp;=&nbsp; تعداد گروه‌ها &nbsp;×&nbsp; تعداد عضو هر گروه</div>
+          <div class="example-box">مثال: در یک سالن، <b style="color:var(--ink)">۳ ردیف</b> صندلی داریم و در هر ردیف <b style="color:var(--ink)">۴ صندلی</b> است. چند صندلی داریم؟</div>
+        </div>
+        <div class="col array-wrap">
+          <div class="array-grid" id="arrayGrid"></div>
+          <div class="array-eq"><bdi dir="ltr" class="ltr-num">۳ × ۴ = ۱۲</bdi></div>
+          <div class="array-caption">۳ ردیف × ۴ ستون = ۱۲ صندلی 🪑</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 : STRATEGY 2 - TABLE & CAREFUL READING -->
+    <section class="slide" id="slide-3">
+      <div class="eyebrow"><span class="tag">📊 راهبرد ۲</span><span>ریاضی سوم دبستان</span></div>
+      <h1 class="title">جدول کردن و <span class="accent">دقت در خواندن</span></h1>
+      <div class="subtitle">نوشتن داده‌ها در جدول، رابطه‌ها را واضح‌تر نشان می‌دهد</div>
+      <div class="row4">
+        <div class="building-box">
+          <div class="building" id="buildingViz"></div>
+          <div class="building-caption">خانه‌ی مریم در ساختمانی ۱۰ طبقه است. 🏠<br>هر طبقه <b style="color:var(--pink)">۴ واحد</b> دارد.</div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <tr><th>طبقه</th><th>تعداد واحد</th></tr>
+            <tr><td>۲</td><td>۴</td></tr>
+            <tr><td>۳</td><td>۴</td></tr>
+            <tr><td>۷</td><td>۴</td></tr>
+          </table>
+          <div class="gold-note"><b>نکته‌ی طلایی 💡:</b> چون در مسئله نوشته «هر طبقه ۴ واحد دارد»، شماره‌ی طبقه هیچ فرقی در جواب ایجاد نمی‌کند — جواب همیشه ۴ واحد است! پس دقتِ خواندنِ متن مسئله، خودش یک راهبرد مهم است.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 : STRATEGY 3 - GUESS AND CHECK -->
+    <section class="slide" id="slide-4">
+      <div class="eyebrow"><span class="tag">🔮 راهبرد ۳</span><span>ریاضی سوم دبستان</span></div>
+      <h1 class="title">حدس <span class="accent">و آزمایش</span></h1>
+      <div class="subtitle">یک جواب حدس بزن، آن را امتحان کن؛ اگر درست نبود، حدس را اصلاح کن</div>
+      <div class="example-box" style="margin-top:.5cqw;">مثال: مجموع دو عدد متوالی، <b style="color:var(--pink)">۱۵</b> است. آن دو عدد کدام‌اند؟</div>
+      <div class="guess-flow">
+        <div class="guess-box"><div class="lbl">حدس اول</div><div class="val"><bdi dir="ltr" class="ltr-num">۶ و ۷</bdi></div></div>
+        <div class="guess-arrow">→</div>
+        <div class="guess-box"><div class="lbl">بررسی</div><div class="val"><bdi dir="ltr" class="ltr-num">۶+۷=۱۳</bdi></div></div>
+        <div class="guess-arrow">✗</div>
+        <div class="guess-box"><div class="lbl">حدس دوم</div><div class="val"><bdi dir="ltr" class="ltr-num">۷ و ۸</bdi></div></div>
+        <div class="guess-arrow">→</div>
+        <div class="guess-box ok"><div class="lbl">بررسی</div><div class="val"><bdi dir="ltr" class="ltr-num">۷+۸=۱۵</bdi></div></div>
+        <div class="guess-arrow" style="color:var(--mint);">✓</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 : SAMPLE QUESTIONS -->
+    <section class="slide" id="slide-5">
+      <div class="eyebrow"><span class="tag">🎀 نمونه سؤال</span><span>ریاضی سوم دبستان</span></div>
+      <h1 class="title">حالا <span class="accent">خودت حل کن!</span></h1>
+      <div class="subtitle">با یکی از راهبردهایی که یاد گرفتی، این سؤال‌ها را حل کن</div>
+      <div class="q-grid">
+        <div class="card q-card">
+          <div class="num-badge" style="background:var(--pink)">۱</div>
+          <p>یک قفسه‌ی کتاب ۵ طبقه دارد و در هر طبقه ۶ کتاب است. روی قفسه چند کتاب هست؟</p>
+        </div>
+        <div class="card q-card">
+          <div class="num-badge" style="background:var(--sky)">۲</div>
+          <p>یک هتل ۸ طبقه دارد و هر طبقه‌ی آن ۳ اتاق دارد. طبقه‌ی ۵ آن چند اتاق دارد؟</p>
+        </div>
+        <div class="card q-card">
+          <div class="num-badge" style="background:var(--yellow)">۳</div>
+          <p>مجموع دو عدد متوالی برابر ۲۱ است. آن دو عدد را با حدس و آزمایش پیدا کن.</p>
+        </div>
+        <div class="card q-card">
+          <div class="num-badge" style="background:var(--mint)">۴</div>
+          <p>در باغچه‌ای، ۴ ردیف گل کاشته‌اند و در هر ردیف ۵ گل است. با رسم شکل، تعداد گل‌ها را پیدا کن.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="navbar">
+      <button class="nav-btn" id="prevBtn">‹ قبلی</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn">بعدی ›</button>
+    </div>
+  </div>
+
+<script>
+  const grid = document.getElementById('arrayGrid');
+  for(let i=0;i<12;i++){
+    const d = document.createElement('div');
+    d.className='array-dot';
+    grid.appendChild(d);
+  }
+
+  const bwrap = document.getElementById('buildingViz');
+  const highlightFloors = [2,3,7];
+  for(let f=1; f<=10; f++){
+    const row = document.createElement('div');
+    row.className = 'floor' + (highlightFloors.includes(f) ? ' hl' : '');
+    for(let u=0; u<4; u++){
+      const unit = document.createElement('div');
+      unit.className='unit';
+      row.appendChild(unit);
+    }
+    bwrap.appendChild(row);
+  }
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.getElementById('dots');
+  const curEl = document.getElementById('cur');
+  const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  function toFa(n){ return String(n).split('').map(c=>faDigits[+c]).join(''); }
+
+  let idx = 0;
+  slides.forEach((s,i)=>{
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i===0?' active':'');
+    dot.setAttribute('aria-label','اسلاید ' + toFa(i+1));
+    dot.addEventListener('click', ()=>go(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function go(i){
+    idx = (i+slides.length) % slides.length;
+    slides.forEach((s,k)=>s.classList.toggle('active', k===idx));
+    dots.forEach((d,k)=>d.classList.toggle('active', k===idx));
+    curEl.textContent = toFa(idx+1);
+    document.getElementById('prevBtn').disabled = idx===0;
+    document.getElementById('nextBtn').disabled = idx===slides.length-1;
+  }
+  document.getElementById('prevBtn').addEventListener('click', ()=>go(idx-1));
+  document.getElementById('nextBtn').addEventListener('click', ()=>go(idx+1));
+  window.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowLeft') go(idx+1);
+    if(e.key==='ArrowRight') go(idx-1);
+  });
+  go(0);
+</script>
+</body>
+</html>
